@@ -42,15 +42,22 @@ class CotizacionDataSourceImpl implements CotizacionDataSource {
 
   @override
   Future<List<CotizacionModel>> obtenerHistorial(String userId) async {
+    // Sin orderBy aquí a propósito: combinar where(userId) + orderBy
+    // (createdAt) en Firestore exige crear un índice compuesto manual en
+    // la consola. Como el historial es como mucho ~50 documentos, es más
+    // simple y portable ordenarlos en Dart después de traerlos.
     final snapshot = await _collection
         .where('userId', isEqualTo: userId)
-        .orderBy('createdAt', descending: true)
         .limit(50)
         .get();
 
-    return snapshot.docs
+    final modelos = snapshot.docs
         .map((doc) => CotizacionModel.fromFirestore(doc))
         .toList();
+
+    modelos.sort((a, b) => b.createdAt.compareTo(a.createdAt));
+
+    return modelos;
   }
 
   @override

@@ -42,7 +42,7 @@ class GeminiDataSourceImpl implements GeminiDataSource {
     final firebaseAI = FirebaseAI.googleAI();
 
     _model = firebaseAI.generativeModel(
-      model: 'gemini-3.5-flash',
+      model: 'gemini-2.5-flash',
       systemInstruction: Content.system(_systemPrompt),
       generationConfig: GenerationConfig(
         temperature: 0.7,

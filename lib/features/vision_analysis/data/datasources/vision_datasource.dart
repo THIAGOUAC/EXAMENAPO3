@@ -90,7 +90,7 @@ class VisionDataSourceImpl implements VisionDataSource {
 
   VisionDataSourceImpl() {
     _model = FirebaseAI.googleAI().generativeModel(
-      model: 'gemini-3.5-flash',
+      model: 'gemini-2.5-flash',
       generationConfig: GenerationConfig(
         temperature: 0.4,
         topK: 32,
